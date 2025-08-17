@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Admin - Analytics</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>Luxury Admin</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a th:href="@{/admin/products}" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a th:href="@{/admin/orders}" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </a>
+                <a th:href="@{/admin/customers}" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a th:href="@{/admin/analytics}" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <h1>Analytics Dashboard</h1>
+                    <p>Insights and performance metrics for your business</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i>
+                        Export Report
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>$127,450</h3>
+                        <p>Total Revenue</p>
+                        <small style="color: #10b981;">↗ +12.5% from last month</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>1,247</h3>
+                        <p>Total Orders</p>
+                        <small style="color: #10b981;">↗ +8.3% from last month</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>2,847</h3>
+                        <p>Total Customers</p>
+                        <small style="color: #10b981;">↗ +15.2% from last month</small>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>3.2%</h3>
+                        <p>Conversion Rate</p>
+                        <small style="color: #ef4444;">↘ -2.1% from last month</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- Revenue Chart -->
+                <div class="table-container" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Revenue Trend</h3>
+                    <canvas id="revenueChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Top Categories -->
+                <div class="table-container" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Top Categories</h3>
+                    <canvas id="categoryChart" width="300" height="200"></canvas>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="table-container">
+                <div style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; font-family: 'Playfair Display', serif;">Performance Metrics</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                        <div style="text-align: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 700; color: #3b82f6; margin-bottom: 0.5rem;">4.8</div>
+                            <div style="color: #64748b;">Average Rating</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 700; color: #10b981; margin-bottom: 0.5rem;">92%</div>
+                            <div style="color: #64748b;">Customer Satisfaction</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 700; color: #f59e0b; margin-bottom: 0.5rem;">2.3</div>
+                            <div style="color: #64748b;">Avg Order Value</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 700; color: #ef4444; margin-bottom: 0.5rem;">1.2%</div>
+                            <div style="color: #64748b;">Return Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script th:src="@{/js/admin.js}"></script>
+</body>
+</html>
