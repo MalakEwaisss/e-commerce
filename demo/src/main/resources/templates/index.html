@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOP.CO - Find Clothes That Match Your Style</title>
+    <meta name="description"
+        content="Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner" id="topBanner">
+        <div class="banner-content">
+            <span>Sign up and get 20% off to your first order. <a href="login.html" th:href="@{/login}" class="signup-link">Sign Up Now</a></span>
+            <button class="close-banner" id="closeBanner">&times;</button>
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" th:href="@{/}" class="logo">SHOP.CO</a>
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰</button>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" th:href="@{/}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="categories.html" th:href="@{/categories}" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" th:href="@{/about}" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="services.html" th:href="@{/services}" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" th:href="@{/contact}" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search for products..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <a href="cart.html" th:href="@{/cart}" class="nav-icon cart-icon">🛒</a>
+                <a href="login.html" th:href="@{/login}" class="nav-icon profile-icon">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">FIND CLOTHES THAT MATCHES YOUR STYLE</h1>
+                    <p class="hero-description">Browse through our diverse range of meticulously crafted garments,
+                        designed to bring out your individuality and cater to your sense of style.</p>
+                    <button class="cta-button">Shop Now</button>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">200+</span>
+                            <span class="stat-label">International Brands</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">2,000+</span>
+                            <span class="stat-label">High-Quality Products</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">30,000+</span>
+                            <span class="stat-label">Happy Customers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/b26fea69ccfd8aa5825862cdb9604a4fb4930464.png"
+                        alt="Fashion models wearing stylish clothing" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand Logos Section -->
+        <section class="brands">
+            <div class="brands-container">
+                <span class="brand-logo">VERSACE</span>
+                <span class="brand-logo">ZARA</span>
+                <span class="brand-logo">GUCCI</span>
+                <span class="brand-logo">PRADA</span>
+                <span class="brand-logo">Calvin Klein</span>
+            </div>
+        </section>
+
+        <!-- New Arrivals Section -->
+        <section class="products-section">
+            <h2 class="section-title">NEW ARRIVALS</h2>
+            <div class="products-grid" id="newArrivalsGrid">
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/345742c27cc557f42cf1d489f7cc811856b90e9f.png" alt="T-shirt with Tape Details" class="product-image">
+                        <h3 class="product-name">T-shirt with Tape Details</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$120</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/f180c76808e2ff8a46be56aa933f031aed3abe75.png" alt="Skinny Fit Jeans" class="product-image">
+                        <h3 class="product-name">Skinny Fit Jeans</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$240</span>
+                        <span class="old-price">$260</span>
+                        <span class="discount">-20%</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/52ce3b469d8d7ff6e33f95a574450e07218fc909.png" alt="Checkered Shirt" class="product-image">
+                        <h3 class="product-name">Checkered Shirt</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$180</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/6115920b12942762aefb7c7ac954e78b76284504.png" alt="Striped T-shirt" class="product-image">
+                        <h3 class="product-name">Striped T-shirt</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$130</span>
+                    </div>
+                </div>
+            </div>
+            <button class="view-all-btn" onclick="window.location.href='categories.html?type=casual'">View All</button>
+        </section>
+
+        <!-- Top Selling Section -->
+        <section class="products-section">
+            <h2 class="section-title">TOP SELLING</h2>
+            <div class="products-grid" id="topSellingGrid">
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/e01f5d3cd9029bd465a4c7158689ab1619693014.png" alt="Vertical Striped Shirt" class="product-image">
+                        <h3 class="product-name">Vertical Striped Shirt</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$212</span>
+                        <span class="old-price">$232</span>
+                        <span class="discount">-20%</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/57234b01d5fcac5632cf6823570ca2d1d53d7d73.png" alt="Courage Graphic T-shirt" class="product-image">
+                        <h3 class="product-name">Courage Graphic T-shirt</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$145</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/89515d714a66d9ca1401101dee4cc689f8bb5ad2.png" alt="Loose Fit Bermuda Shorts" class="product-image">
+                        <h3 class="product-name">Loose Fit Bermuda Shorts</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$80</span>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <a href="product-details.html" th:href="@{/product-details}" class="product-link">
+                        <img src="images/769b9d60ff941dde9bc0e54431b8d8fe3182f5e9.png" alt="Faded Skinny Jeans" class="product-image">
+                        <h3 class="product-name">Faded Skinny Jeans</h3>
+                    </a>
+                    <div class="product-rating">
+                        <span class="stars">★★★★★</span>
+                        <span class="rating-text">4.5/5</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price">$160</span>
+                    </div>
+                </div>
+            </div>
+            <button class="view-all-btn" onclick="window.location.href='categories.html?type=formal'">View All</button>
+        </section>
+
+        <!-- Browse by Dress Style Section -->
+        <section class="dress-styles">
+            <h2 class="section-title">BROWSE BY DRESS STYLE</h2>
+            <div class="styles-grid">
+                <div class="style-card">
+                    <img src="images/e1b774aba32d9a769caba77c08e107a9198dcd6d.png" alt="Casual Style"
+                        class="style-image">
+                    <h3 class="style-name">Casual</h3>
+                </div>
+                <div class="style-card">
+                    <img src="images/e46ed6ac8bdbe2c750dcc6e834bf1d98a4a73b29.png" alt="Formal Style"
+                        class="style-image">
+                    <h3 class="style-name">Formal</h3>
+                </div>
+                <div class="style-card">
+                    <img src="images/aa19c69e82cd85a823c989c1c8631bd976e2cbfb.png" alt="Party Style"
+                        class="style-image">
+                    <h3 class="style-name">Party</h3>
+                </div>
+                <div class="style-card">
+                    <img src="images/fce658e0c17a220fe8bfb1126626f3ab58a761ec.png" alt="Gym Style" class="style-image">
+                    <h3 class="style-name">Gym</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2 class="section-title">OUR HAPPY CUSTOMERS</h2>
+            <div class="testimonials-container">
+                <div class="testimonials-grid" id="testimonialsGrid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <div class="customer-info">
+                            <span class="customer-name">Sarah M.</span>
+                            <span class="verified-badge">✓</span>
+                        </div>
+                        <p class="testimonial-text">"I love the quality of the clothes from SHOP.CO. The fit is always
+                            perfect and the materials are top-notch!"</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <div class="customer-info">
+                            <span class="customer-name">Alex K.</span>
+                            <span class="verified-badge">✓</span>
+                        </div>
+                        <p class="testimonial-text">"Great selection of brands and styles. Fast delivery and excellent
+                            customer service. Highly recommend!"</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <div class="customer-info">
+                            <span class="customer-name">James L.</span>
+                            <span class="verified-badge">✓</span>
+                        </div>
+                        <p class="testimonial-text">"Found exactly what I was looking for. The website is easy to
+                            navigate and the checkout process is smooth."</p>
+                    </div>
+                </div>
+                <div class="testimonial-nav">
+                    <button class="nav-arrow prev-arrow" id="prevArrow">‹</button>
+                    <button class="nav-arrow next-arrow" id="nextArrow">›</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">STAY UPTO DATE ABOUT OUR LATEST OFFERS</h2>
+                <div class="newsletter-form">
+                    <div class="email-input-container">
+                        <input type="email" placeholder="Enter your email address" class="email-input" required>
+                        <span class="envelope-icon">✉</span>
+                    </div>
+                    <button type="submit" class="newsletter-btn">Subscribe to Newsletter</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-logo">SHOP.CO</h3>
+                <p class="footer-description">We have clothes that suits your style and which you're proud to wear. From
+                    women to men.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐙</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">COMPANY</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html" th:href="@{/about}">About</a></li>
+                    <li><a href="services.html" th:href="@{/services}">Features</a></li>
+                    <li><a href="contact.html" th:href="@{/contact}">Works</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">HELP</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Customer Support</a></li>
+                    <li><a href="#">Delivery Details</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">FAQ</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Manage Deliveries</a></li>
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">RESOURCES</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Free eBooks</a></li>
+                    <li><a href="#">Development Tutorial</a></li>
+                    <li><a href="#">How to - Blog</a></li>
+                    <li><a href="#">Youtube Playlist</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">Shop.co © 2000-2023, All Rights Reserved</p>
+            <div class="payment-methods">
+                <img src="paying method icons/Badge.png" alt="Visa" class="payment-icon">
+                <img src="paying method icons/Badge-1.png" alt="PayPal" class="payment-icon">
+                <img src="paying method icons/Badge-2.png" alt="Apple Pay" class="payment-icon">
+                <img src="paying method icons/Badge-3.png" alt="Google Pay" class="payment-icon">
+            </div>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/index.js}"></script>
+    <script src="assets/js/script.js" th:src="@{/assets/js/script.js}"></script>
+</body>
+
+</html>

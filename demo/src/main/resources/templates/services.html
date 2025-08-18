@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SHOP.CO</title>
+    <meta name="description" content="Discover the comprehensive services SHOP.CO offers to enhance your shopping experience.">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" th:href="@{/}" class="logo">SHOP.CO</a>
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰</button>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" th:href="@{/}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="categories.html" th:href="@{/categories}" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" th:href="@{/about}" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="services.html" th:href="@{/services}" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" th:href="@{/contact}" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search for products..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <a href="cart.html" th:href="@{/cart}" class="nav-icon cart-icon">🛒</a>
+                <a href="login.html" th:href="@{/login}" class="nav-icon profile-icon">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Services Hero Section -->
+        <section class="services-hero">
+            <div class="services-hero-content">
+                <h1 class="services-hero-title">Our Services</h1>
+                <p class="services-hero-subtitle">Comprehensive solutions to enhance your shopping experience</p>
+            </div>
+        </section>
+
+        <!-- Core Services Section -->
+        <section class="core-services">
+            <div class="services-container">
+                <h2 class="services-title">Core Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🛍️</div>
+                        <h3 class="service-name">Online Shopping</h3>
+                        <p class="service-description">Browse and purchase from our extensive collection of over 2,000 high-quality products from 200+ international brands.</p>
+                        <ul class="service-features">
+                            <li>24/7 online access</li>
+                            <li>Secure payment options</li>
+                            <li>Real-time inventory</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🚚</div>
+                        <h3 class="service-name">Fast Delivery</h3>
+                        <p class="service-description">Quick and reliable delivery to your doorstep with multiple shipping options and real-time tracking.</p>
+                        <ul class="service-features">
+                            <li>Express shipping available</li>
+                            <li>Free shipping on orders over $100</li>
+                            <li>International shipping</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">💬</div>
+                        <h3 class="service-name">Customer Support</h3>
+                        <p class="service-description">Dedicated support team available to help you with any questions or concerns about your order.</p>
+                        <ul class="service-features">
+                            <li>Live chat support</li>
+                            <li>Email support</li>
+                            <li>Phone support</li>
+                        </ul>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">🔄</div>
+                        <h3 class="service-name">Easy Returns</h3>
+                        <p class="service-description">Hassle-free returns and exchanges within 30 days of purchase for your complete peace of mind.</p>
+                        <ul class="service-features">
+                            <li>30-day return window</li>
+                            <li>Free return shipping</li>
+                            <li>Quick refund processing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Premium Services Section -->
+        <section class="premium-services">
+            <div class="premium-container">
+                <h2 class="premium-title">Premium Services</h2>
+                <div class="premium-grid">
+                    <div class="premium-card">
+                        <div class="premium-icon">👗</div>
+                        <h3 class="premium-name">Personal Styling</h3>
+                        <p class="premium-description">Get personalized fashion advice from our expert stylists to create the perfect look for any occasion.</p>
+                        <div class="premium-price">$50/session</div>
+                    </div>
+                    <div class="premium-card">
+                        <div class="premium-icon">🎁</div>
+                        <h3 class="premium-name">Gift Wrapping</h3>
+                        <p class="premium-description">Beautiful gift wrapping service to make your presents extra special for your loved ones.</p>
+                        <div class="premium-price">$10/order</div>
+                    </div>
+                    <div class="premium-card">
+                        <div class="premium-icon">📱</div>
+                        <h3 class="premium-name">Mobile App</h3>
+                        <p class="premium-description">Exclusive mobile app access with early access to sales and personalized recommendations.</p>
+                        <div class="premium-price">Free</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loyalty Program Section -->
+        <section class="loyalty-section">
+            <div class="loyalty-container">
+                <h2 class="loyalty-title">SHOP.CO Rewards Program</h2>
+                <div class="loyalty-content">
+                    <div class="loyalty-info">
+                        <h3 class="loyalty-subtitle">Earn Points with Every Purchase</h3>
+                        <p class="loyalty-description">Join our rewards program and start earning points on every purchase. Redeem points for discounts, free shipping, and exclusive offers.</p>
+                        <div class="loyalty-benefits">
+                            <div class="benefit-item">
+                                <span class="benefit-icon">⭐</span>
+                                <span class="benefit-text">1 point per $1 spent</span>
+                            </div>
+                            <div class="benefit-item">
+                                <span class="benefit-icon">🎯</span>
+                                <span class="benefit-text">Double points on your birthday</span>
+                            </div>
+                            <div class="benefit-item">
+                                <span class="benefit-icon">🎁</span>
+                                <span class="benefit-text">Exclusive member-only sales</span>
+                            </div>
+                        </div>
+                        <button class="join-rewards-btn">Join Rewards Program</button>
+                    </div>
+                    <div class="loyalty-image">
+                        <img src="images/345742c27cc557f42cf1d489f7cc811856b90e9f.png" alt="Rewards program illustration" class="loyalty-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="services-cta">
+            <div class="cta-container">
+                <h2 class="cta-title">Ready to Experience Our Services?</h2>
+                <p class="cta-text">Start shopping today and discover why thousands of customers choose SHOP.CO.</p>
+                <a href="index.html" class="cta-button">Start Shopping</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-logo">SHOP.CO</h3>
+                <p class="footer-description">We have clothes that suits your style and which you're proud to wear. From women to men.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐙</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">COMPANY</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html" th:href="@{/about}">About</a></li>
+                    <li><a href="services.html" th:href="@{/services}">Features</a></li>
+                    <li><a href="contact.html" th:href="@{/contact}">Works</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">HELP</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Customer Support</a></li>
+                    <li><a href="#">Delivery Details</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">FAQ</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Manage Deliveries</a></li>
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">RESOURCES</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Free eBooks</a></li>
+                    <li><a href="#">Development Tutorial</a></li>
+                    <li><a href="#">How to - Blog</a></li>
+                    <li><a href="#">Youtube Playlist</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">Shop.co © 2000-2023, All Rights Reserved</p>
+            <div class="payment-methods">
+                <img src="paying method icons/Badge.png" alt="Visa" class="payment-icon">
+                <img src="paying method icons/Badge-1.png" alt="PayPal" class="payment-icon">
+                <img src="paying method icons/Badge-2.png" alt="Apple Pay" class="payment-icon">
+                <img src="paying method icons/Badge-3.png" alt="Google Pay" class="payment-icon">
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js" th:src="@{/assets/js/script.js}"></script>
+</body>
+</html>

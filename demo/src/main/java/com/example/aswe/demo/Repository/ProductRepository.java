@@ -35,6 +35,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // Count products by status
     long countByStatus(String status);
     
-    // Find products ordered by creation date
-    List<Product> findAllByOrderByCreatedAtDesc();
+    // Find top 4 products ordered by creation date (for new arrivals/top selling)
+    List<Product> findTop4ByOrderByCreatedAtDesc();
 }

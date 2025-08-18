@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SHOP.CO</title>
+    <meta name="description" content="Learn about SHOP.CO's mission to provide high-quality fashion that matches your unique style.">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" th:href="@{/}" class="logo">SHOP.CO</a>
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰</button>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" th:href="@{/}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="categories.html" th:href="@{/categories}" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" th:href="@{/about}" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="services.html" th:href="@{/services}" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" th:href="@{/contact}" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search for products..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <a href="cart.html" th:href="@{/cart}" class="nav-icon cart-icon">🛒</a>
+                <a href="login.html" th:href="@{/login}" class="nav-icon profile-icon">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- About Hero Section -->
+        <section class="about-hero">
+            <div class="about-hero-content">
+                <h1 class="about-hero-title">About SHOP.CO</h1>
+                <p class="about-hero-subtitle">We're passionate about bringing you the best fashion experience</p>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="about-section">
+            <div class="about-container">
+                <div class="about-content">
+                    <h2 class="about-title">Our Story</h2>
+                    <p class="about-text">
+                        Founded in 2000, SHOP.CO has been at the forefront of fashion retail, connecting customers with the world's most prestigious brands and emerging designers. What started as a small boutique has grown into a global fashion destination, serving over 30,000 happy customers worldwide.
+                    </p>
+                    <p class="about-text">
+                        Our mission is simple: to provide high-quality, stylish clothing that empowers individuals to express their unique personality and sense of style. We believe that fashion is more than just clothing – it's a form of self-expression and confidence.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="images/f04a017db094f9a20c2328f54a31b153619784f3.png" alt="SHOP.CO store interior" class="about-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section class="values-section">
+            <div class="values-container">
+                <h2 class="values-title">Our Values</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon">🌟</div>
+                        <h3 class="value-name">Quality First</h3>
+                        <p class="value-description">We never compromise on quality, ensuring every product meets our high standards.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">💎</div>
+                        <h3 class="value-name">Customer Focus</h3>
+                        <p class="value-description">Your satisfaction is our priority. We're here to help you find your perfect style.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🌍</div>
+                        <h3 class="value-name">Global Reach</h3>
+                        <p class="value-description">Access to over 200 international brands, bringing world fashion to your doorstep.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">🚀</div>
+                        <h3 class="value-name">Innovation</h3>
+                        <p class="value-description">Constantly evolving and improving to provide the best shopping experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section class="team-section">
+            <div class="team-container">
+                <h2 class="team-title">Meet Our Team</h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="images/OIP.webp" alt="Team member" class="team-photo">
+                        <h3 class="member-name">Sarah Johnson</h3>
+                        <p class="member-role">Founder & CEO</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="images/Michael Chen.webp" alt="Team member" class="team-photo">
+                        <h3 class="member-name">Michael Chen</h3>
+                        <p class="member-role">Creative Director</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="images/Emma Rodriguez.webp" alt="Team member" class="team-photo">
+                        <h3 class="member-name">Emma Rodriguez</h3>
+                        <p class="member-role">Head of Operations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="about-cta">
+            <div class="cta-container">
+                <h2 class="cta-title">Ready to Start Shopping?</h2>
+                <p class="cta-text">Join thousands of satisfied customers and discover your perfect style today.</p>
+                <a href="index.html" class="cta-button">Shop Now</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-logo">SHOP.CO</h3>
+                <p class="footer-description">We have clothes that suits your style and which you're proud to wear. From women to men.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐙</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">COMPANY</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html" th:href="@{/about}">About</a></li>
+                    <li><a href="services.html" th:href="@{/services}">Features</a></li>
+                    <li><a href="contact.html" th:href="@{/contact}">Works</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">HELP</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Customer Support</a></li>
+                    <li><a href="#">Delivery Details</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">FAQ</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Manage Deliveries</a></li>
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">RESOURCES</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Free eBooks</a></li>
+                    <li><a href="#">Development Tutorial</a></li>
+                    <li><a href="#">How to - Blog</a></li>
+                    <li><a href="#">Youtube Playlist</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">Shop.co © 2000-2023, All Rights Reserved</p>
+            <div class="payment-methods">
+                <img src="paying method icons/Badge.png" alt="Visa" class="payment-icon">
+                <img src="paying method icons/Badge-1.png" alt="PayPal" class="payment-icon">
+                <img src="paying method icons/Badge-2.png" alt="Apple Pay" class="payment-icon">
+                <img src="paying method icons/Badge-3.png" alt="Google Pay" class="payment-icon">
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js" th:src="@{/assets/js/script.js}"></script>
+</body>
+</html>

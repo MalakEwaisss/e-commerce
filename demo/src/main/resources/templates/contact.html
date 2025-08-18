@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - SHOP.CO</title>
+    <meta name="description"
+        content="Get in touch with SHOP.CO. We're here to help with any questions or concerns you may have.">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" th:href="@{/}" class="logo">SHOP.CO</a>
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰</button>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" th:href="@{/}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="categories.html" th:href="@{/categories}" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" th:href="@{/about}" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="services.html" th:href="@{/services}" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" th:href="@{/contact}" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search for products..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <a href="cart.html" th:href="@{/cart}" class="nav-icon cart-icon">🛒</a>
+                <a href="login.html" th:href="@{/login}" class="nav-icon profile-icon">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Contact Hero Section -->
+        <section class="contact-hero">
+            <div class="contact-hero-content">
+                <h1 class="contact-hero-title">Contact Us</h1>
+                <p class="contact-hero-subtitle">We'd love to hear from you. Get in touch with our team.</p>
+            </div>
+        </section>
+
+        <!-- Contact Information Section -->
+        <section class="contact-info">
+            <div class="contact-container">
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">📧</div>
+                        <h3 class="contact-method">Email</h3>
+                        <p class="contact-detail">hello@shop.co</p>
+                        <p class="contact-description">We'll respond within 24 hours</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3 class="contact-method">Phone</h3>
+                        <p class="contact-detail">+1 (555) 123-4567</p>
+                        <p class="contact-description">Mon-Fri, 9AM-6PM EST</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">💬</div>
+                        <h3 class="contact-method">Live Chat</h3>
+                        <p class="contact-detail">Available 24/7</p>
+                        <p class="contact-description">Get instant help online</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3 class="contact-method">Address</h3>
+                        <p class="contact-detail">123 Fashion Street<br>New York, NY 10001</p>
+                        <p class="contact-description">Visit our flagship store</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="contact-form-section">
+            <div class="form-container">
+                <h2 class="form-title">Send us a Message</h2>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" class="form-input" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject *</label>
+                        <select id="subject" name="subject" class="form-select" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="order">Order Status</option>
+                            <option value="returns">Returns & Exchanges</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message *</label>
+                        <textarea id="message" name="message" class="form-textarea" rows="6"
+                            placeholder="Tell us how we can help you..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-checkbox-label">
+                            <input type="checkbox" name="newsletter" class="form-checkbox">
+                            <span class="checkmark"></span>
+                            Subscribe to our newsletter for updates and exclusive offers
+                        </label>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="faq-container">
+                <h2 class="faq-title">Frequently Asked Questions</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3 class="faq-question">How can I track my order?</h3>
+                        <p class="faq-answer">You can track your order by logging into your account and visiting the "My
+                            Orders" section, or by using the tracking number sent to your email.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">What is your return policy?</h3>
+                        <p class="faq-answer">We offer a 30-day return window for all purchases. Items must be unworn,
+                            unwashed, and in their original packaging with tags attached.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">Do you ship internationally?</h3>
+                        <p class="faq-answer">Yes, we ship to most countries worldwide. Shipping costs and delivery
+                            times vary by location and can be calculated at checkout.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3 class="faq-question">How do I change or cancel my order?</h3>
+                        <p class="faq-answer">Orders can be modified or cancelled within 2 hours of placement. Please
+                            contact our customer service team immediately for assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-container">
+                <h2 class="map-title">Visit Our Store</h2>
+                <div class="map-placeholder">
+                    <div class="map-content">
+                        <div class="map-icon">📍</div>
+                        <h3>SHOP.CO Flagship Store</h3>
+                        <p>123 Fashion Street<br>New York, NY 10001</p>
+                        <div class="store-hours">
+                            <h4>Store Hours:</h4>
+                            <p>Monday - Friday: 10:00 AM - 8:00 PM<br>
+                                Saturday: 10:00 AM - 6:00 PM<br>
+                                Sunday: 12:00 PM - 6:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3 class="footer-logo">SHOP.CO</h3>
+                <p class="footer-description">We have clothes that suits your style and which you're proud to wear. From
+                    women to men.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon">🐦</a>
+                    <a href="#" class="social-icon">📘</a>
+                    <a href="#" class="social-icon">📷</a>
+                    <a href="#" class="social-icon">🐙</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">COMPANY</h4>
+                <ul class="footer-links">
+                    <li><a href="about.html" th:href="@{/about}">About</a></li>
+                    <li><a href="services.html" th:href="@{/services}">Features</a></li>
+                    <li><a href="contact.html" th:href="@{/contact}">Works</a></li>
+                    <li><a href="#">Career</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">HELP</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Customer Support</a></li>
+                    <li><a href="#">Delivery Details</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">FAQ</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Account</a></li>
+                    <li><a href="#">Manage Deliveries</a></li>
+                    <li><a href="#">Orders</a></li>
+                    <li><a href="#">Payments</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">RESOURCES</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Free eBooks</a></li>
+                    <li><a href="#">Development Tutorial</a></li>
+                    <li><a href="#">How to - Blog</a></li>
+                    <li><a href="#">Youtube Playlist</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">Shop.co © 2000-2023, All Rights Reserved</p>
+            <div class="payment-methods">
+                <img src="paying method icons/Badge.png" alt="Visa" class="payment-icon">
+                <img src="paying method icons/Badge-1.png" alt="PayPal" class="payment-icon">
+                <img src="paying method icons/Badge-2.png" alt="Apple Pay" class="payment-icon">
+                <img src="paying method icons/Badge-3.png" alt="Google Pay" class="payment-icon">
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js" th:src="@{/assets/js/script.js}"></script>
+</body>
+
+</html>

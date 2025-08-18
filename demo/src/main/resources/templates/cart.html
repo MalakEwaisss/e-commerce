@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - SHOP.CO</title>
+    <meta name="description" content="Review your shopping cart items and proceed to checkout with SHOP.CO">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Top Banner -->
+    <div class="top-banner" id="topBanner">
+        <div class="banner-content">
+            <span>Sign up and get 20% off to your first order. <a href="login.html" th:href="@{/login}" class="signup-link">Sign Up Now</a></span>
+            <button class="close-banner" id="closeBanner">&times;</button>
+        </div>
+    </div>
+
+    <!-- Header Navigation (consistent with homepage) -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="nav-left">
+                <a href="index.html" th:href="@{/}" class="logo">SHOP.CO</a>
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰</button>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" th:href="@{/}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="categories.html" th:href="@{/categories}" class="nav-link">Shop</a></li>
+                    <li class="nav-item"><a href="about.html" th:href="@{/about}" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="services.html" th:href="@{/services}" class="nav-link">Services</a></li>
+                    <li class="nav-item"><a href="contact.html" th:href="@{/contact}" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Search for products..." class="search-input">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <a href="cart.html" th:href="@{/cart}" class="nav-icon cart-icon">🛒</a>
+                <a href="login.html" th:href="@{/login}" class="nav-icon profile-icon">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="breadcrumb"><a href="index.html" th:href="@{/}">Home</a> / <span class="current">Cart</span></div>
+            <h1 class="cart-title">YOUR CART</h1>
+
+            <div class="cart-layout">
+                <!-- Left Column - Cart Items -->
+                <div class="cart-items">
+                    <div class="cart-item" data-id="1">
+                        <div class="item-image">
+                            <img src="images/gradient-tshirt.svg" alt="Gradient Graphic T-shirt">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-name">Gradient Graphic T-shirt</h3>
+                            <div class="item-specs">
+                                <span class="item-size">Size: Large</span>
+                                <span class="item-color">Color: White</span>
+                            </div>
+                            <div class="item-price">$145</div>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus" data-action="decrease">-</button>
+                                <span class="quantity">1</span>
+                                <button class="qty-btn plus" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <button class="delete-item" data-id="1">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M3 6H5M5 6V16C5 17.1046 5.89543 18 7 18H13C14.1046 18 15 17.1046 15 16V6M5 6L6 3H14L15 6M8 6V4C8 3.44772 8.44772 3 9 3H11C11.5523 3 12 3.44772 12 4V6"
+                                    stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="cart-item" data-id="2">
+                        <div class="item-image">
+                            <img src="images/checkered-shirt.svg" alt="Checkered Shirt">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-name">Checkered Shirt</h3>
+                            <div class="item-specs">
+                                <span class="item-size">Size: Medium</span>
+                                <span class="item-color">Color: Red</span>
+                            </div>
+                            <div class="item-price">$180</div>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus" data-action="decrease">-</button>
+                                <span class="quantity">1</span>
+                                <button class="qty-btn plus" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <button class="delete-item" data-id="2">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M3 6H5M5 6V16C5 17.1046 5.89543 18 7 18H13C14.1046 18 15 17.1046 15 16V6M5 6L6 3H14L15 6M8 6V4C8 3.44772 8.44772 3 9 3H11C11.5523 3 12 3.44772 12 4V6"
+                                    stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="cart-item" data-id="3">
+                        <div class="item-image">
+                            <img src="images/skinny-jeans.svg" alt="Skinny Fit Jeans">
+                        </div>
+                        <div class="item-details">
+                            <h3 class="item-name">Skinny Fit Jeans</h3>
+                            <div class="item-specs">
+                                <span class="item-size">Size: Large</span>
+                                <span class="item-color">Color: Blue</span>
+                            </div>
+                            <div class="item-price">$240</div>
+                            <div class="quantity-selector">
+                                <button class="qty-btn minus" data-action="decrease">-</button>
+                                <span class="quantity">1</span>
+                                <button class="qty-btn plus" data-action="increase">+</button>
+                            </div>
+                        </div>
+                        <button class="delete-item" data-id="3">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M3 6H5M5 6V16C5 17.1046 5.89543 18 7 18H13C14.1046 18 15 17.1046 15 16V6M5 6L6 3H14L15 6M8 6V4C8 3.44772 8.44772 3 9 3H11C11.5523 3 12 3.44772 12 4V6"
+                                    stroke="#EF4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column - Order Summary -->
+                <div class="order-summary">
+                    <h2 class="summary-title">Order Summary</h2>
+
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span class="summary-label">Subtotal</span>
+                            <span class="summary-value">$565</span>
+                        </div>
+                        <div class="summary-row discount">
+                            <span class="summary-label">Discount (-20%)</span>
+                            <span class="summary-value">-$113</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Delivery Fee</span>
+                            <span class="summary-value">$15</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span class="summary-label">Total</span>
+                            <span class="summary-value">$467</span>
+                        </div>
+                    </div>
+
+                    <div class="promo-code">
+                        <div class="promo-input-group">
+                            <div class="promo-input-wrapper">
+                                <svg class="promo-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                    <path
+                                        d="M7 2H13L14 3L15 2H17C17.5523 2 18 2.44772 18 3V17C18 17.5523 17.5523 18 17 18H3C2.44772 18 2 17.5523 2 17V3C2 2.44772 2.44772 2 3 2H5L6 3L7 2Z"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                                <input type="text" placeholder="Add promo code" class="promo-input">
+                            </div>
+                            <button class="apply-promo-btn">Apply</button>
+                        </div>
+                    </div>
+
+                    <button class="checkout-btn">
+                        Go to Checkout →
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M3 10H17M17 10L10 3M17 10L10 17" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">STAY UPTO DATE ABOUT OUR LATEST OFFERS</h2>
+                <div class="newsletter-form">
+                    <div class="email-input-wrapper">
+                        <svg class="email-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path
+                                d="M2.003 5.884L10 9.882L17.997 5.884C17.9674 5.37444 17.7441 4.89549 17.3728 4.54523C17.0016 4.19497 16.5104 4.00013 16 4H4C3.48958 4.00013 2.99841 4.19497 2.62721 4.54523C2.25599 4.89549 2.03263 5.37444 2.003 5.884Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M2 6L10 10L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <input type="email" placeholder="Enter your email address" class="newsletter-input">
+                    </div>
+                    <button class="newsletter-btn">Subscribe to Newsletter</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">SHOP.CO</div>
+                    <p class="footer-description">We have clothes that suits your style and which you're proud to wear.
+                        From women to men.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M10 2C6.13401 2 3 5.13401 3 9C3 12.866 6.13401 16 10 16C13.866 16 17 12.866 17 9C17 5.13401 13.866 2 10 2Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path
+                                    d="M8 8C8 7.44772 8.44772 7 9 7H11C11.5523 7 12 7.44772 12 8V10C12 10.5523 11.5523 11 11 11H9C8.44772 11 8 10.5523 8 10V8Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M8 13H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M18 2H15C14.4696 2 13.9609 2.21071 13.5858 2.58579C13.2107 2.96086 13 3.46957 13 4V7H10V10H13V18H16V10H19L20 7H16V4C16 3.73478 16.1054 3.48043 16.2929 3.29289C16.4804 3.10536 16.7348 3 17 3H18V2Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <rect x="2" y="2" width="16" height="16" rx="4" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16.5 7.5V7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path
+                                    d="M10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2Z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M8 14L14 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M8 8H14V14" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-heading">COMPANY</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Works</a></li>
+                        <li><a href="#">Career</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-heading">HELP</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Customer Support</a></li>
+                        <li><a href="#">Delivery Details</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-heading">FAQ</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Account</a></li>
+                        <li><a href="#">Manage Deliveries</a></li>
+                        <li><a href="#">Orders</a></li>
+                        <li><a href="#">Payments</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3 class="footer-heading">RESOURCES</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Free eBooks</a></li>
+                        <li><a href="#">Development Tutorial</a></li>
+                        <li><a href="#">How to - Blog</a></li>
+                        <li><a href="#">Youtube Playlist</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <p>Shop.co © 2000-2023, All Rights Reserved</p>
+                </div>
+                <div class="payment-methods">
+                    <img src="images/visa.png" alt="Visa" class="payment-icon">
+                    <img src="images/mastercard.png" alt="Mastercard" class="payment-icon">
+                    <img src="images/paypal.png" alt="PayPal" class="payment-icon">
+                    <img src="images/apple-pay.png" alt="Apple Pay" class="payment-icon">
+                    <img src="images/google-pay.png" alt="Google Pay" class="payment-icon">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js" th:src="@{/assets/js/script.js}"></script>
+</body>
+
+</html>

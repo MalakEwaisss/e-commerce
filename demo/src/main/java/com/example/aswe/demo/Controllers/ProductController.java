@@ -1,3 +1,4 @@
+
 package com.example.aswe.demo.Controllers;
 
 import com.example.aswe.demo.models.Product;
@@ -8,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
@@ -166,6 +168,20 @@ public class ProductController {
     @ResponseBody
     public List<Product> getProductsByStatus(@PathVariable String status) {
         return productRepository.findByStatus(status);
+    }
+
+        // Get new arrivals (latest 4 products)
+    @GetMapping("/api/products/new-arrivals")
+    @ResponseBody
+    public List<Product> getNewArrivals() {
+        return productRepository.findTop4ByOrderByCreatedAtDesc();
+    }
+
+    // Get top selling (stub: latest 4 products, replace with real logic if you have sales data)
+    @GetMapping("/api/products/top-selling")
+    @ResponseBody
+    public List<Product> getTopSelling() {
+        return productRepository.findTop4ByOrderByCreatedAtDesc();
     }
 
     // Get product statistics for dashboard
