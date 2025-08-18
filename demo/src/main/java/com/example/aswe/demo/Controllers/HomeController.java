@@ -1,5 +1,3 @@
-    
-
 package com.example.aswe.demo.Controllers;
 
 import org.springframework.stereotype.Controller;
@@ -57,6 +55,11 @@ public class HomeController {
         @GetMapping("/login")
         public String loginPage() {
             return "login"; // loads login.html
+        }
+
+        @GetMapping("/product-details")
+        public String productDetailsPage() {
+            return "product-details"; // loads product-details.html
         }
 }
 

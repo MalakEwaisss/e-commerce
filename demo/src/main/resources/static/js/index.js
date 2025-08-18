@@ -26,7 +26,7 @@ function renderProductsGrid(products, gridId) {
   if (!grid) return;
   grid.innerHTML = products.map(product => `
     <div class="product-card">
-      <a href="product-details.html?id=${product.id}" class="product-link">
+      <a href="product-details?id=${product.id}" class="product-link">
         <img src="${product.imageUrl ? product.imageUrl : '/images/default.png'}" alt="${product.name}" class="product-image">
         <h3 class="product-name">${product.name}</h3>
       </a>

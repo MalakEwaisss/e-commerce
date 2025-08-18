@@ -1,4 +1,3 @@
-
 package com.example.aswe.demo.Controllers;
 
 import com.example.aswe.demo.models.Product;
@@ -39,6 +38,20 @@ public class ProductController {
         return "products"; // loads products.html
     }
 
+    // Serve the home page
+    @GetMapping("/")
+    public String homePage(Model model) {
+        List<Product> products = productRepository.findAll();
+        model.addAttribute("products", products);
+        return "index"; // loads index.html
+    }
+
+    // Serve the product details page
+    @GetMapping("/product-details")
+    public String productDetailsPage() {
+        return "product-details"; // loads product-details.html
+    }
+
     // REST API endpoints for AJAX calls from the frontend
 
     @GetMapping("/api/products")
@@ -53,8 +66,9 @@ public class ProductController {
         Optional<Product> product = productRepository.findById(id);
         if (product.isPresent()) {
             return ResponseEntity.ok(product.get());
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
-        return ResponseEntity.notFound().build();
     }
 
     @PostMapping(value = "/api/products", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
