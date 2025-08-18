@@ -1,3 +1,4 @@
+    
 
 package com.example.aswe.demo.Controllers;
 
@@ -12,7 +13,7 @@ public class HomeController {
     public String homePage() {
         return "index"; // loads index.html
     }
-    
+
     @GetMapping("/services")
     public String servicesPage() {
         return "services"; // loads services.html
@@ -23,6 +24,10 @@ public class HomeController {
         return "contact"; // loads contact.html
     }
   
+    @GetMapping("/cart")
+    public String cartPage() {
+        return "cart"; // loads cart.html
+    }
 
     @GetMapping("/products")
     public String productsPage() {
