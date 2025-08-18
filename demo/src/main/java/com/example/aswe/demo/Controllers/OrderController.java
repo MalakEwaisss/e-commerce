@@ -120,7 +120,9 @@ public class OrderController {
         
         // Calculate monthly revenue (from start of current month)
         LocalDateTime startOfMonth = LocalDateTime.now().withDayOfMonth(1).withHour(0).withMinute(0).withSecond(0);
+        System.out.println(startOfMonth);
         BigDecimal monthlyRevenue = orderRepository.getTotalRevenueFromDate(startOfMonth);
+        System.out.println(monthlyRevenue);
         if (monthlyRevenue == null) monthlyRevenue = BigDecimal.ZERO;
         
         stats.put("totalOrders", totalOrders);

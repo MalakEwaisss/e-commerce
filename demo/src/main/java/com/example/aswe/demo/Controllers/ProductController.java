@@ -2,13 +2,20 @@ package com.example.aswe.demo.Controllers;
 
 import com.example.aswe.demo.models.Product;
 import com.example.aswe.demo.Repository.ProductRepository;
+import com.example.aswe.demo.services.FileService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;   // ✅ fixed import
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -19,6 +26,8 @@ public class ProductController {
 
     @Autowired
     private ProductRepository productRepository;
+    @Autowired
+    private FileService fileService;
 
     // Serve the products HTML page
     @GetMapping("/products")
@@ -46,29 +55,79 @@ public class ProductController {
         return ResponseEntity.notFound().build();
     }
 
-    @PostMapping("/api/products")
-    @ResponseBody
-    public ResponseEntity<Product> createProduct(@Valid @RequestBody Product product) {
-        try {
-            Product savedProduct = productRepository.save(product);
-            return ResponseEntity.ok(savedProduct);
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().build();
+    @PostMapping(value = "/api/products", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Product> createProduct(
+            @RequestParam("name") String name,
+            @RequestParam("sku") String sku,
+            @RequestParam("category") String category,
+            @RequestParam("price") BigDecimal price,
+            @RequestParam("stock") Integer stock,
+            @RequestParam("status") String status,
+            @RequestParam(value = "description", required = false) String description,
+            @RequestParam(value = "image", required = false) MultipartFile image) throws IOException {
+
+        String imageUrl = null;
+        if (image != null && !image.isEmpty()) {
+            imageUrl = fileService.saveFile(image); // store and get public path
         }
+
+        Product product = new Product();
+        product.setName(name);
+        product.setSku(sku);
+        product.setCategory(category);
+        product.setPrice(price);
+        product.setStock(stock);
+        product.setStatus(status);
+        product.setDescription(description);
+        product.setImageUrl(imageUrl);
+
+        Product saved = productRepository.save(product);
+        return ResponseEntity.ok(saved);
     }
 
-    @PutMapping("/api/products/{id}")
-    @ResponseBody
-    public ResponseEntity<Product> updateProduct(@PathVariable Long id, @Valid @RequestBody Product product) {
-        if (!productRepository.existsById(id)) {
+    @PutMapping(value = "/api/products/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Product> updateProduct(
+            @PathVariable Long id,
+            @RequestParam(value = "name", required = false) String name,
+            @RequestParam(value = "sku", required = false) String sku,
+            @RequestParam(value = "category", required = false) String category,
+            @RequestParam(value = "price", required = false) BigDecimal price,
+            @RequestParam(value = "stock", required = false) Integer stock,
+            @RequestParam(value = "status", required = false) String status,
+            @RequestParam(value = "description", required = false) String description,
+            @RequestParam(value = "image", required = false) MultipartFile image
+    ) {
+        Optional<Product> opt = productRepository.findById(id);
+        if (opt.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        
-        product.setId(id);
+
         try {
-            Product updatedProduct = productRepository.save(product);
-            return ResponseEntity.ok(updatedProduct);
-        } catch (Exception e) {
+            Product product = opt.get();
+
+            // Update only provided fields (null means "no change")
+            if (name != null) product.setName(name);
+            if (sku != null) product.setSku(sku);
+            if (category != null) product.setCategory(category);
+            if (price != null) product.setPrice(price);
+            if (stock != null) product.setStock(stock);
+            if (status != null) product.setStatus(status);
+            if (description != null) product.setDescription(description);
+
+            // If a new image file was uploaded, save it and update imageUrl
+            if (image != null && !image.isEmpty()) {
+                String imageUrl = fileService.saveFile(image); // should return a relative/public URL, e.g. "/uploads/xxx.png"
+                product.setImageUrl(imageUrl);
+            }
+
+            Product updated = productRepository.save(product);
+            return ResponseEntity.ok(updated);
+
+        } catch (IOException ioe) {
+            ioe.printStackTrace();
+            return ResponseEntity.badRequest().build();
+        } catch (Exception ex) {
+            ex.printStackTrace();
             return ResponseEntity.badRequest().build();
         }
     }

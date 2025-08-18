@@ -72,7 +72,7 @@ function openEditModal(productId) {
       document.getElementById("productStock").value = product.stock || ""
       document.getElementById("productStatus").value = product.status || ""
       document.getElementById("productDescription").value = product.description || ""
-      document.getElementById("productImage").value = product.imageUrl || ""
+      // document.getElementById("productImage").value = product.imageUrl || ""
 
       document.getElementById("productModal").style.display = "block"
     })
@@ -92,44 +92,40 @@ function closeModal() {
 function handleFormSubmit(e) {
   e.preventDefault()
 
-  const formData = new FormData(e.target)
-  const productData = {
-    name: formData.get("name"),
-    sku: formData.get("sku"),
-    category: formData.get("category"),
-    price: Number.parseFloat(formData.get("price")),
-    stock: Number.parseInt(formData.get("stock")),
-    status: formData.get("status"),
-    description: formData.get("description"),
-    imageUrl: formData.get("imageUrl"),
-  }
+  const form = e.target
+  const formData = new FormData(form) // this includes all inputs, including the file
 
-  const url = currentEditId ? `/admin/api/products/${currentEditId}` : "/admin/api/products"
+  const url = currentEditId
+      ? `/admin/api/products/${currentEditId}`
+      : "/admin/api/products"
   const method = currentEditId ? "PUT" : "POST"
-
+  console.log("I AM HERE")
+  console.log(method)
   fetch(url, {
     method: method,
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(productData),
+    body: formData, // send multipart/form-data
   })
-    .then((response) => {
-      if (response.ok) {
-        return response.json()
-      }
-      throw new Error("Failed to save product")
-    })
-    .then((data) => {
-      showNotification(currentEditId ? "Product updated successfully!" : "Product added successfully!", "success")
-      closeModal()
-      loadProducts()
-      loadStats()
-    })
-    .catch((error) => {
-      console.error("Error saving product:", error)
-      showNotification("Error saving product", "error")
-    })
+      .then((response) => {
+        if (response.ok) {
+          return response.json()
+        }
+        throw new Error("Failed to save product")
+      })
+      .then((data) => {
+        showNotification(
+            currentEditId
+                ? "Product updated successfully!"
+                : "Product added successfully!",
+            "success"
+        )
+        closeModal()
+        loadProducts()
+        loadStats()
+      })
+      .catch((error) => {
+        console.error("Error saving product:", error)
+        showNotification("Error saving product", "error")
+      })
 }
 
 // Load all products
@@ -159,10 +155,9 @@ function displayProducts(products) {
     .map(
       (product) => `
         <div class="stat-card" style="flex-direction: column; align-items: stretch; padding: 1.5rem;">
-            <img src="${product.imageUrl || "/diverse-products-still-life.png"}" 
+            <img src="${product.imageUrl}" 
                  alt="${product.name}" 
-                 style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;"
-                 onerror="this.src='/diverse-products-still-life.png'">
+                 style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem;">
             <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #1e293b;">${product.name}</h3>
             <p style="color: #64748b; margin-bottom: 1rem;">${product.description || "No description available"}</p>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">

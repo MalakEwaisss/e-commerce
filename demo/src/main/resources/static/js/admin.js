@@ -501,6 +501,9 @@ async function handleCustomerSubmit(event) {
   const customerData = Object.fromEntries(formData.entries())
   const customerId = document.getElementById("customerId").value
 
+  if (customerData.orderCount) customerData.orderCount = parseInt(customerData.orderCount)
+  if (customerData.totalSpent) customerData.totalSpent = parseFloat(customerData.totalSpent)
+  console.log(customerData)
   try {
     const url = customerId ? `/admin/api/customers/${customerId}` : "/admin/api/customers"
     const method = customerId ? "PUT" : "POST"
