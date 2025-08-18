@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Categories</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>Luxury Admin</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="/admin/products" class="nav-item active">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="/admin/orders" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="/admin/customers" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="/admin/analytics" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="/admin/categories" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Categories</span>
+                </a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Categories</h1>
+                <button onclick="openAddModal()">Add Category</button>
+            </header>
+            <div id="categoriesGrid"></div>
+        </main>
+    </div>
+    <div id="categoryModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.3); z-index:1000; align-items:center; justify-content:center;">
+        <div class="modal-content" style="background:#fff; padding:2rem; border-radius:12px; max-width:400px; margin:auto; position:relative;">
+            <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h2 id="modalTitle">Add Category</h2>
+                <span class="close" onclick="closeModal()" style="cursor:pointer; font-size:2rem;">&times;</span>
+            </div>
+            <form id="categoryForm">
+                <div class="form-group">
+                    <label for="categoryName">Name *</label>
+                    <input type="text" id="categoryName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="categoryDescription">Description</label>
+                    <textarea id="categoryDescription" name="description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="categoryStatus">Status</label>
+                    <select id="categoryStatus" name="status">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="/js/categories.js"></script>
+</body>
+</html>

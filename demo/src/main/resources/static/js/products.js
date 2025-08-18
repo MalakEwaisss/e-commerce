@@ -11,49 +11,81 @@ document.addEventListener("DOMContentLoaded", () => {
 // Setup event listeners
 function setupEventListeners() {
   // Search functionality
-  const searchInput = document.querySelector(".search-box input")
+  const searchInput = document.querySelector(".search-box input");
   if (searchInput) {
     searchInput.addEventListener("input", function () {
-      const query = this.value.trim()
-      if (query.length > 2) {
-        searchProducts(query)
-      } else if (query.length === 0) {
-        loadProducts()
+      const query = this.value.trim();
+      if (query.length > 0) {
+        searchProducts(query);
+      } else {
+        loadProducts();
       }
-    })
+    });
   }
 
-  // Filter buttons
-  const filterButtons = document.querySelectorAll(".filter-btn")
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", function () {
-      // Remove active class from all buttons
-      filterButtons.forEach((b) => b.classList.remove("active"))
-      // Add active class to clicked button
-      this.classList.add("active")
-
-      const category = this.textContent.trim()
-      if (category === "All") {
-        loadProducts()
-      } else {
-        filterByCategory(category)
-      }
-    })
-  })
-
-  // Form submission
-  const productForm = document.getElementById("productForm")
+  // Filter buttons (will be bound after categories are loaded)
+  // Form submit
+  const productForm = document.getElementById("productForm");
   if (productForm) {
-    productForm.addEventListener("submit", handleFormSubmit)
+    productForm.addEventListener("submit", handleFormSubmit);
+  }
+
+  // Add product button
+  const addProductBtn = document.getElementById("addProductBtn");
+  if (addProductBtn) {
+    addProductBtn.addEventListener("click", function () {
+      currentEditId = null;
+      document.getElementById("modalTitle").textContent = "Add Product";
+      document.getElementById("productForm").reset();
+      document.getElementById("productModal").style.display = "block";
+    });
+  }
+
+  // Close modal button
+  const closeModalBtn = document.getElementById("closeModalBtn");
+  if (closeModalBtn) {
+    closeModalBtn.addEventListener("click", closeModal);
   }
 }
 
-// Open add product modal
-function openAddModal() {
-  currentEditId = null
-  document.getElementById("modalTitle").textContent = "Add New Product"
-  document.getElementById("productForm").reset()
-  document.getElementById("productModal").style.display = "block"
+// Load categories and render filter buttons and select options
+function loadCategories() {
+  return fetch('/admin/api/categories')
+    .then(res => res.json())
+    .then(categories => {
+      // Render filter buttons
+      const filters = document.getElementById('categoryFilters');
+      if (filters) {
+        filters.innerHTML =
+          `<button class="filter-btn active" data-category="">All</button>` +
+          categories.map(cat =>
+            `<button class="filter-btn" data-category="${cat.name}">${cat.name}</button>`
+          ).join('');
+      }
+      // Render select options
+      const select = document.getElementById('productCategory');
+      if (select) {
+        select.innerHTML = '<option value="">Select Category</option>' +
+          categories.map(cat => `<option value="${cat.name}">${cat.name}</option>`).join('');
+      }
+      // Rebind filter button events
+      setupCategoryFilterEvents();
+    });
+}
+
+function setupCategoryFilterEvents() {
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.onclick = function () {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const category = this.dataset.category;
+      if (!category) {
+        loadProducts();
+      } else {
+        filterByCategory(category);
+      }
+    };
+  });
 }
 
 // Open edit product modal
@@ -80,6 +112,15 @@ function openEditModal(productId) {
       console.error("Error fetching product:", error)
       showNotification("Error loading product data", "error")
     })
+}
+
+// Open add product modal
+function openAddModal() {
+  currentEditId = null;
+  document.getElementById("modalTitle").textContent = "Add New Product";
+  document.getElementById("productForm").reset();
+  document.getElementById("productModal").style.display = "block";
+  loadCategories(); // <-- Add this line
 }
 
 // Close modal
